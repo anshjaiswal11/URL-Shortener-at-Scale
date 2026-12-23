@@ -1,5 +1,14 @@
-# URL Shortener at Scale
+# URL Shortener at Scale — Spring Boot + Redis
 
+> **For recruiters:** A backend-systems project showing cache-first design, rate limiting, async analytics, and testing — the patterns behind high-traffic redirect services.
+
+**Problem:** A naive shortener hits the database on every redirect and blocks on analytics, so it slows down exactly when traffic spikes.
+**What I built:** Base62 short codes with collision handling, Redis cache-first redirects with PostgreSQL fallback, distributed per-IP rate limiting, asynchronous click analytics, health checks/metrics, Docker Compose setup, and JUnit tests. Design notes in `DESIGN.md`, testing notes in `TESTING.md`.
+**Stack:** Java 17 · Spring Boot 3 · PostgreSQL · Redis · Docker · JUnit 5
+**Run it:** `docker-compose up -d`, then create a link via `POST http://localhost:8080/api/v1/urls/shorten` — see *API* below.
+**Author:** Ansh Jaiswal — Software Developer Intern @ AetherNova, B.Tech CSE 2027, LPU · [LinkedIn](https://www.linkedin.com/in/anshjais)
+
+---
 > A production-oriented URL shortener built with Spring Boot, PostgreSQL, Redis, rate limiting, and asynchronous analytics.
 
 This project demonstrates how a simple URL shortener can remain fast and reliable under real-world traffic. The main design goals are cache-first redirects, efficient database access, horizontal scalability, and graceful dependency failures.
